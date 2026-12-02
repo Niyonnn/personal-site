@@ -2,6 +2,47 @@
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const sections = [...document.querySelectorAll('.portfolio-section')];
     const links = [...document.querySelectorAll('nav ul a')];
+    const nav = document.querySelector('nav');
+    const navList = nav?.querySelector('ul');
+    if (navList) {
+        const mobile = window.matchMedia('(max-width: 700px)');
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'menu-toggle';
+        toggle.textContent = 'Menu';
+        toggle.setAttribute('aria-expanded', 'false');
+        navList.id = 'primary-navigation';
+        toggle.setAttribute('aria-controls', navList.id);
+        nav.insertBefore(toggle, navList);
+        nav.classList.add('has-mobile-menu');
+        const closeMenu = () => {
+            nav.classList.remove('menu-open');
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.textContent = 'Menu';
+        };
+        toggle.addEventListener('click', () => {
+            const open = toggle.getAttribute('aria-expanded') !== 'true';
+            nav.classList.toggle('menu-open', open);
+            toggle.setAttribute('aria-expanded', String(open));
+            toggle.textContent = open ? 'Close' : 'Menu';
+        });
+        links.forEach(link => link.addEventListener('click', closeMenu));
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && nav.classList.contains('menu-open')) {
+                closeMenu();
+                toggle.focus();
+            }
+        });
+        document.addEventListener('click', event => {
+            if (!nav.contains(event.target)) closeMenu();
+        });
+        mobile.addEventListener('change', closeMenu);
+    }
+    if (nav && 'ResizeObserver' in window) {
+        new ResizeObserver(() => {
+            document.documentElement.style.setProperty('--nav-height', `${nav.offsetHeight}px`);
+        }).observe(nav);
+    }
     function updateNavigation() {
         document.querySelector('nav')?.classList.toggle('is-scrolled', window.scrollY > 24);
         if (!sections.length) return;
