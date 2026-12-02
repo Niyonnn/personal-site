@@ -1,0 +1,88 @@
+/* Shared scrolling layout; retain the portfolio's dark and coral palette. */
+* { box-sizing: border-box; }
+html { height: auto; scroll-behavior: smooth; scroll-padding-top: 120px; }
+body { height: auto; min-height: 100vh; overflow-x: clip; background: #101318; color: #f6f6f8; font-family: 'Poppins', Arial, sans-serif; font-size: 16px; line-height: 1.7; }
+.bg, .overlay { inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.overlay { background: linear-gradient(180deg, rgba(12,15,20,.88), rgba(12,15,20,.96)); }
+nav { position: sticky; top: 0; z-index: 50; padding: 20px max(24px, calc((100% - 1160px)/2)); gap: 24px; background: rgba(16,19,24,.88); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,.08); transition: box-shadow .3s, background .3s; }
+nav.is-scrolled { background: rgba(16,19,24,.97); box-shadow: 0 8px 28px #0003; }
+nav .logo { white-space: nowrap; font-size: 1.2rem; }
+nav .logo span, .eyebrow { color: #ff8b85; }
+nav ul { gap: 24px; }
+nav ul a { display: block; padding: 8px 0; font-size: .9rem; transition: color .2s; }
+nav ul a:hover, nav ul a.active { color: #ff8b85; }
+:focus-visible { outline: 2px solid #ff9c96; outline-offset: 5px; }
+.skip-link { position: fixed; top: -80px; left: 20px; z-index: 100; background: #fff; color: #111; padding: 12px; }
+.skip-link:focus { top: 12px; }
+.portfolio-section { max-width: 1200px; margin: auto; padding: 100px 20px; scroll-margin-top: 20px; border-bottom: 1px solid #ffffff12; }
+.portfolio-section > *, .work-grid > *, .career-section > * { min-width: 0; }
+#home { padding-top: 40px; }
+.scroll-site .home-container { min-height: calc(100svh - 160px); padding: 20px 0 50px; gap: 55px; }
+.hero-text h1 { font-size: clamp(2.8rem, 5.5vw, 4.8rem); letter-spacing: -.045em; }
+.typewriter-text { font-size: clamp(1.15rem, 2.5vw, 1.75rem); min-height: 2.8em; }
+.scroll-site .cursor { display: inline; }
+.intro-blurb { color: #c0c4cd; }
+.glass-circle { animation: none; width: min(100%, 380px); height: auto; aspect-ratio: 1; border-color: #ff8b8538; }
+.section-heading { max-width: 700px; margin-bottom: 45px; }
+.section-heading h2, .career-intro h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; letter-spacing: -.035em; margin: 10px 0 20px; }
+.section-heading > p:last-child, .career-intro > p:last-of-type { color: #c0c4cd; }
+.eyebrow { text-transform: uppercase; font-size: .875rem; letter-spacing: .12em; font-weight: 600; }
+.work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.work-card { border: 1px solid #ffffff19; border-radius: 18px; overflow: hidden; background: #1a1e26; transition: transform .3s, border-color .3s, box-shadow .3s; }
+.work-card:hover { transform: translateY(-6px); border-color: #ff8b8570; box-shadow: 0 15px 35px #0003; }
+.work-card img { width: 100%; height: auto; aspect-ratio: 1.6; object-fit: contain; display: block; background: #101318; }
+.work-card > div { padding: 24px; }
+.work-card h3 { font-size: 1.1rem; line-height: 1.45; margin: 0 0 12px; }
+.work-card p { font-size: 1rem; color: #bdc2cc; margin: 0; }
+.scroll-site .about-container { padding: 0; margin: 0; gap: 24px; }
+.profile-column { display: grid; gap: 24px; min-width: 0; }
+.profile-column .profile-card { position: static; }
+.profile-column .skills-section { margin-bottom: 0; }
+.about-container .content-side { min-width: 0; }
+.glass-card { background: #1a1e26d9; box-shadow: none; }
+.career-section { display: grid; grid-template-columns: 1fr 1.2fr; gap: 70px; }
+.career-list article { border-left: 2px solid #ff8b8555; padding: 0 0 25px 28px; margin-bottom: 28px; }
+.career-list h3 { font-size: 1.3rem; margin: 6px 0; }
+.career-list p { margin: 8px 0; color: #c0c4cd; }
+.career-list .eyebrow { color: #ff8b85; }
+.scroll-site .contact-container { min-height: 0; padding: 0; }
+.contact-wrapper { max-width: none; }
+.info-item { font-size: 1rem; overflow-wrap: anywhere; }
+.input-group input, .input-group textarea { box-sizing: border-box; }
+.input-group input:focus ~ label, .input-group input:not(:placeholder-shown) ~ label, .input-group textarea:focus ~ label, .input-group textarea:not(:placeholder-shown) ~ label { font-size: 14px; }
+.cta-buttons { flex-wrap: wrap; gap: 14px; }
+.glow-btn, .outline-btn { display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; padding: 12px 24px; transition: transform .25s, background .25s, box-shadow .25s; }
+.glow-btn:hover, .outline-btn:hover { transform: translateY(-3px); }
+.site-footer { max-width: 1160px; padding: 35px 20px; margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; font-size: .875rem; }
+.site-footer p { color: #bdc2cc; }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (max-width: 1000px) {
+    .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .career-section { gap: 32px; }
+    nav { padding: 14px 24px; }
+}
+@media (max-width: 700px) {
+    nav { flex-direction: column; gap: 4px; padding: 10px 12px; }
+    nav ul { width: 100%; justify-content: center; gap: clamp(10px, 3vw, 22px); }
+    nav ul a { font-size: .875rem; }
+    .portfolio-section { padding: 64px 20px; }
+    .scroll-site .home-container { min-height: auto; padding: 20px 0; gap: 25px; }
+    .hero-image { margin: 0; }
+    .glass-circle { width: 240px; margin: 0; }
+    .hero-text h1 { font-size: 2.8rem; }
+    .work-grid, .career-section { grid-template-columns: 1fr; }
+    .scroll-site .glass-card { width: 100%; }
+    .contact-info, .contact-form-section { padding: 28px 22px; }
+    .site-footer { flex-direction: column; text-align: center; gap: 8px; }
+    .site-footer p { margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal, .project-details-card { opacity: 1; transform: none; }
+}
+@media print {
+    nav, .skip-link, .site-footer { display: none; }
+    .reveal { opacity: 1; transform: none; }
+}

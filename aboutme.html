@@ -3,35 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Me | Neonsss_</title>
+    <title>About Me | Neon Austria</title>
+    <meta name="description" content="Learn more about Neon Louis Austria - Computer Science Student, Dean's Lister, Pasig City Scholar, and Developer.">
+    <meta property="og:title" content="About Me | Neon Austria">
+    <meta property="og:description" content="Get to know Neon Louis Austria: tech stack, background, and personal journey.">
+    <meta property="og:image" content="images/1X1.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <script src="gallery.js" defer></script>
-</head>
+<link rel="stylesheet" href="scroll.css"></head>
 <body>
     <div class="bg"></div>
     <div class="overlay"></div>
-    <nav>
-        <div class="logo">Neonsss_</div>
+    <nav aria-label="Main navigation">
+        <a class="logo" href="index.html#home">Neon Austria<span>.</span></a>
         <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="aboutme.html" class="active">About Me</a></li>
-            <li><a href="resume.html">Resume</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#projects">Projects</a></li>
+            <li><a href="index.html#about">About Me</a></li>
+            <li><a href="index.html#resume">Resume</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
         </ul>
     </nav>
 
     <div class="about-container">
+        <div class="profile-column">
         <div class="glass-card profile-card">
             <img id="profile" src="images/1X1.png" alt="Neon Profile">
             <h1>Neon Louis M. Austria</h1>
-            <p class="tagline">Computer Science Student & Developer</p>
+            <p class="tagline">Computer Science Student &amp; Developer &middot; Software QA Trainee</p>
             
             <div class="social-links">
-                <a href="https://www.facebook.com/neon.louis.austria/" target="_blank"><img src="images/facebook.png" alt="Facebook"></a>
-                <a href="https://www.linkedin.com/in/neon-louis-austria-72b722315" target="_blank"><img src="images/linkedin.png" alt="LinkedIn"></a>
-                <a href="mailto:austrianeon@gmail.com"><img src="images/gmail.png" alt="Email"></a>
+                <a href="https://github.com/Niyonnn" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/neon-louis-austria-72b722315" target="_blank" rel="noopener noreferrer" title="LinkedIn"><img src="images/linkedin.png" alt="LinkedIn"></a>
+                <a href="https://www.facebook.com/neon.louis.austria/" target="_blank" rel="noopener noreferrer" title="Facebook"><img src="images/facebook.png" alt="Facebook"></a>
+                <a href="mailto:austrianeon@gmail.com" title="Email"><img src="images/gmail.png" alt="Email"></a>
             </div>
 
             <div class="bio-text">
@@ -40,7 +47,6 @@
             </div>
         </div>
 
-        <div class="content-side">
             <div class="glass-card skills-section">
                 <h2>Tech Stack</h2>
                 <div class="skills-grid">
@@ -52,6 +58,10 @@
                     <span class="skill-tag">JavaScript</span>
                 </div>
             </div>
+        </div>
+
+        <div class="content-side">
+
 
             <div class="glass-card gallery-section">
                 <h2>Life Behind the Screen</h2>
@@ -86,5 +96,5 @@
             </div>
         </div>
     </div>
-</body>
+<script src="site.js" defer></script></body>
 </html>
