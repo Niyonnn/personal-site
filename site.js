@@ -108,6 +108,12 @@
         syncMotion();
     }
     document.querySelectorAll('a[target="_blank"]').forEach(link => link.rel = 'noopener noreferrer');
+    const resumeModal = document.getElementById('resume-modal');
+    if (resumeModal && typeof resumeModal.showModal === 'function') {
+        document.querySelectorAll('[data-resume-open]').forEach(button => button.addEventListener('click', () => resumeModal.showModal()));
+        resumeModal.querySelector('[data-resume-close]')?.addEventListener('click', () => resumeModal.close());
+        resumeModal.addEventListener('click', event => { if (event.target === resumeModal) resumeModal.close(); });
+    }
     document.querySelectorAll('.social-links a, .social-icons-contact a').forEach(link => {
         if (!link.getAttribute('aria-label')) link.setAttribute('aria-label', link.title || (link.href.includes('mailto:') ? 'Email' : new URL(link.href).hostname.replace('www.', '').split('.')[0]));
     });

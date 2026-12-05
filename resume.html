@@ -3,179 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Resume of Neon Louis M. Austria.">
     <title>Resume | Neon Austria</title>
-    <meta name="description" content="Resume and curriculum vitae of Neon Louis Austria - Computer Science Student, Pasig City Scholar, and Developer.">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="scroll.css">
     <style>
-        .resume-container { max-width: 794px; margin: 24px auto 60px; padding: 0 20px; }
-        .resume-actions { display: flex; justify-content: flex-end; margin-bottom: 20px; }
-        .resume-download {
-            padding: 12px 22px;
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            border-radius: 6px;
-            background: #073b73;
-            color: #fff;
-            font-weight: 700;
-        }
-        .resume-download:hover, .resume-download:focus-visible { background: #0d508f; }
-        .resume-paper {
-            box-sizing: border-box;
-            width: 100%;
-            min-height: 1123px;
-            padding: 28px 45px 70px;
-            background: #fff;
-            color: #222;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 14px;
-            line-height: 1.36;
-        }
-        .resume-paper h1 { margin: 0 0 9px; color: #073b73; font-size: 28px; line-height: 1.25; }
-        .resume-contact { display: grid; grid-template-columns: 90px minmax(0, 1fr); margin: 0 0 10px; }
-        .resume-contact dt { font-weight: 700; }
-        .resume-contact dd { margin: 0; }
-        .resume-paper a { color: inherit; overflow-wrap: anywhere; }
-        .resume-paper a:hover { text-decoration: underline; }
-        .resume-section { margin-top: 10px; }
-        .resume-section h2 {
-            margin: 0 0 6px;
-            padding-bottom: 2px;
-            border-bottom: 1px solid #073b73;
-            color: #073b73;
-            font-size: 16px;
-            line-height: 1.25;
-            text-transform: uppercase;
-        }
-        .resume-summary h2 { margin-bottom: 2px; }
-        .resume-paper p { margin: 0; }
-        .resume-summary p { text-align: justify; }
-        .resume-item + .resume-item { margin-top: 6px; }
-        .resume-item h3 { margin: 0; font-size: inherit; line-height: inherit; }
-        .resume-item-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; column-gap: 16px; }
-        .resume-date { font-weight: 700; }
-        .resume-paper ul { margin: 0; padding-left: 24px; }
-        .resume-website p, .resume-tech p { font-weight: 700; }
-        @media (max-width: 600px) {
-            .resume-container { margin-top: 20px; padding: 0 12px; }
-            .resume-paper { min-height: 0; padding: 26px 22px 36px; }
-            .resume-paper h1 { font-size: 25px; }
-            .resume-contact { grid-template-columns: 75px minmax(0, 1fr); }
-            .resume-summary p { text-align: left; }
-            .resume-section { margin-top: 18px; }
-            .resume-item + .resume-item { margin-top: 12px; }
-        }
-        @page { size: A4; margin: 0; }
-        @media print {
-            html, body { height: auto; overflow: visible; background: #fff; }
-            nav, .bg, .overlay, .resume-actions { display: none; }
-            .resume-container { max-width: none; margin: 0; padding: 0; }
-            .resume-paper {
-                width: 210mm;
-                min-height: 0;
-                padding: 7.4mm 11.9mm 12mm;
-                box-shadow: none;
-                print-color-adjust: exact;
-                -webkit-print-color-adjust: exact;
-            }
-            .resume-item, .resume-contact { break-inside: avoid; }
-            .resume-section h2 { break-after: avoid; }
-        }
+        .resume-view { box-sizing: border-box; width: min(100% - 32px, 980px); margin: 28px auto 48px; }
+        .resume-view h1 { margin: 0 0 16px; color: #fff; }
+        .resume-frame { display: block; width: 100%; height: min(78vh, 1100px); min-height: 520px; border: 0; border-radius: 8px; background: #fff; box-shadow: 0 12px 40px #0007; }
+        .resume-actions { display: flex; justify-content: flex-end; margin-bottom: 12px; }
+        .resume-download { display: inline-block; padding: 11px 20px; border-radius: 6px; background: #073b73; color: #fff; font-weight: 700; text-decoration: none; }
+        @media (max-width: 600px) { .resume-frame { height: 76vh; min-height: 420px; } }
     </style>
-<link rel="stylesheet" href="scroll.css"></head>
+</head>
 <body>
-    <div class="bg" aria-hidden="true"></div>
-    <div class="overlay" aria-hidden="true"></div>
+    <div class="bg" aria-hidden="true"></div><div class="overlay" aria-hidden="true"></div>
     <nav aria-label="Main navigation">
         <a class="logo" href="index.html#home">Neon Austria<span>.</span></a>
         <ul>
-            <li><a href="index.html#home">Home</a></li>
-            <li><a href="index.html#projects">Projects</a></li>
-            <li><a href="index.html#about">About Me</a></li>
-            <li><a href="index.html#resume">Resume</a></li>
+            <li><a href="index.html#home">Home</a></li><li><a href="index.html#projects">Projects</a></li>
+            <li><a href="index.html#about">About Me</a></li><li><a href="index.html#resume">Resume</a></li>
             <li><a href="index.html#contact">Contact</a></li>
         </ul>
     </nav>
-    <main class="resume-container">
-        <div class="resume-actions">
-            <a href="files/Neon_Austria_CV.pdf" download="Neon_Austria_CV.pdf" class="resume-download">Download CV</a>
-        </div>
-        <article class="resume-paper" aria-labelledby="resume-name">
-            <header>
-                <h1 id="resume-name">NEON LOUIS M. AUSTRIA</h1>
-                <dl class="resume-contact">
-                    <dt>Address:</dt><dd>Sagad, Pasig City</dd>
-                    <dt>Phone:</dt><dd><a href="tel:09932298347">09932298347</a></dd>
-                    <dt>Email:</dt><dd><a href="mailto:austrianeon@gmail.com">austrianeon@gmail.com</a></dd>
-                </dl>
-            </header>
-            <section class="resume-section resume-summary">
-                <h2>Summary</h2>
-                <p>A dedicated and hardworking student with a strong academic record and consistent honors. I received Pasig City Scholarship, showing my commitment to learning and excellence. I'm active in community service through the Rotaract Club, where I build leadership and teamwork skills. I’m a former athlete that shows my time-management and dedication and I'm passionate about growing both personally and professionally. I'm also tech-savvy and adaptable, with a good background in digital tools and technology, supported by my Computer Science studies in college.</p>
-            </section>
-            <section class="resume-section">
-                <h2>Background &amp; Experience</h2>
-                <div class="resume-item">
-                    <h3>Software QA Trainee</h3>
-                </div>
-                <div class="resume-item">
-                    <div class="resume-item-header">
-                        <h3>Personal Assistant</h3>
-                        <span class="resume-date">Jul 2024 - Dec 2024</span>
-                    </div>
-                    <ul>
-                        <li>Excel Template Creation: Designed and customized Excel templates for data entry, calculations, and reporting.</li>
-                        <li>Data Organization &amp; Sorting: Managed and sorted large datasets to improve accessibility and efficiency.</li>
-                        <li>Document Preparation: Created and formatted essential documents, including reports, letters, and presentations.</li>
-                    </ul>
-                </div>
-                <div class="resume-item">
-                    <h3>Former Varsity Athlete</h3>
-                    <ul>
-                        <li>Discipline &amp; Time Management: Successfully balanced rigorous daily training schedules with academic responsibilities, maintaining high performance in both areas.</li>
-                        <li>Resilience &amp; Goal Setting: Proven ability to remain focused under pressure and consistently work toward achieving long-term team and individual objectives.</li>
-                    </ul>
-                </div>
-                <div class="resume-item">
-                    <h3>Pasig City Scholar</h3>
-                    <ul>
-                        <li>Consistent Honor Student: Maintained outstanding academic performance and excellence.</li>
-                        <li>Awarded a scholarship for academic achievements and dedication to education.</li>
-                    </ul>
-                </div>
-                <div class="resume-item">
-                    <h3>PLPasig Rotaract Club Member/Scholar/Executive Officer</h3>
-                    <ul>
-                        <li>Active Rotaract Club Member: Engaged in leadership, community service, and personal development initiatives.</li>
-                        <li>Volunteer Work &amp; Outreach: Participated in various social projects, and community programs.</li>
-                        <li>Executive Officer: Proactively helping in making club’s activities and service possible that builds work ethics and leadership.</li>
-                    </ul>
-                </div>
-            </section>
-            <section class="resume-section">
-                <h2>Education</h2>
-                <div class="resume-item">
-                    <h3>Rizal High School</h3>
-                    <p>Science, Technology, Engineering, and Mathematics (Strand)</p>
-                    <ul>
-                        <li>Graduated with Honors</li>
-                        <li>Capstone Research Leader</li>
-                    </ul>
-                </div>
-                <div class="resume-item">
-                    <h3>Pamantasan ng Lungsod ng Pasig</h3>
-                    <p>Bachelor of Science in Computer Science</p>
-                    <ul><li>Consistent Dean’s /President’s lister</li></ul>
-                </div>
-            </section>
-            <section class="resume-section resume-website">
-                <h2>Online Website</h2>
-                <p>Link : <a href="https://niyonnn.github.io/personal-site/index.html">https://niyonnn.github.io/personal-site/index.html</a></p>
-            </section>
-            <section class="resume-section resume-tech">
-                <h2>Tech Stack</h2>
-                <p>PHP, Python, SQL, Git, HTML/CSS, JavaScript, Blender</p>
-            </section>
-        </article>
+    <main class="resume-view">
+        <div class="resume-actions"><a class="resume-download" href="files/Neon_Austria_CV.pdf" download="Neon_Austria_CV.pdf">Download CV</a></div>
+        <h1>Resume</h1>
+        <iframe class="resume-frame" src="files/Neon_Austria_CV.pdf#view=FitH" title="Resume of Neon Louis M. Austria">
+            <p>Your browser cannot display this PDF. <a href="files/Neon_Austria_CV.pdf">Open the resume PDF</a>.</p>
+        </iframe>
     </main>
-<script src="site.js" defer></script></body>
+    <script src="site.js" defer></script>
+</body>
 </html>
